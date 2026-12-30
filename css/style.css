@@ -1,0 +1,496 @@
+:root {
+    --ink: #f3fbff;
+    --red: #ff4a30;
+    --spray: #9fdcff;
+    --deep: #06130f;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--deep);
+    color: var(--ink);
+    color-scheme: dark;
+    font:
+        500 16px/1.5 'Noto Sans KR',
+        system-ui,
+        sans-serif;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    overscroll-behavior: none;
+}
+
+canvas#c {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+h1,
+h2,
+.num {
+    font-family: 'Black Han Sans', 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    line-height: 1.02;
+    margin: 0;
+}
+
+button {
+    font:
+        700 17px/1 'Noto Sans KR',
+        sans-serif;
+    color: var(--ink);
+    background: #0c2620d9;
+    border: 0;
+    border-radius: 6px;
+    min-height: 48px;
+    padding: 0 20px;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--spray);
+    outline-offset: 3px;
+}
+
+button.go {
+    background: var(--red);
+    color: #1b0400;
+    font-size: 20px;
+    min-height: 58px;
+    padding: 0 34px;
+}
+
+button:hover {
+    filter: brightness(1.12);
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    padding: max(22px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom))
+        max(22px, env(safe-area-inset-left));
+}
+
+.screen.on {
+    display: flex;
+}
+
+.lang {
+    z-index: 2;
+    background: #0c2620d9;
+    font-size: 15px;
+    min-height: 44px;
+}
+
+.title-lang {
+    position: absolute;
+    top: max(18px, env(safe-area-inset-top));
+    right: max(18px, env(safe-area-inset-right));
+}
+
+p {
+    margin: 0;
+    text-shadow: 0 1px 8px #000a;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+#hud {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+    text-shadow: 0 2px 10px #000c;
+}
+
+#hud.on {
+    opacity: 1;
+}
+
+#time {
+    position: absolute;
+    top: max(14px, env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: clamp(38px, 7vmin, 60px);
+}
+
+#time.low {
+    color: var(--red);
+}
+
+#prog {
+    position: absolute;
+    top: max(18px, env(safe-area-inset-top));
+    left: max(18px, env(safe-area-inset-left));
+    width: min(27vw, 250px);
+}
+
+#bar {
+    position: relative;
+    height: 6px;
+    background: #ffffff38;
+    border-radius: 3px;
+    margin-top: 9px;
+}
+
+#bar i {
+    position: absolute;
+    top: -4px;
+    width: 4px;
+    height: 14px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: var(--ink);
+}
+
+#bar i.r {
+    background: var(--red);
+}
+
+#bar b {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 6px;
+    background: #06130f;
+}
+
+#prog span,
+#right span {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+#right {
+    position: absolute;
+    top: max(18px, env(safe-area-inset-top));
+    right: max(18px, env(safe-area-inset-right));
+    text-align: right;
+    width: min(27vw, 220px);
+}
+
+.met {
+    height: 10px;
+    border-radius: 3px;
+    background: #ffffff2e;
+    overflow: hidden;
+    margin: 5px 0 8px;
+}
+
+.met i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    transform-origin: right;
+    background: var(--ink);
+}
+
+#bo {
+    background: var(--spray);
+}
+
+#spd {
+    position: absolute;
+    right: max(20px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    font-size: clamp(50px, 11vmin, 92px);
+    text-align: right;
+}
+
+#spd small {
+    font:
+        700 16px 'Noto Sans KR',
+        sans-serif;
+    display: block;
+    margin-top: -2px;
+}
+
+#msg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: max(21%, 126px);
+    text-align: center;
+    font-size: clamp(28px, 6.4vmin, 56px);
+    opacity: 0;
+}
+
+#msg.a {
+    animation: pop 1.5s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+#msg.big {
+    font-size: clamp(70px, 18vmin, 150px);
+    top: 25%;
+}
+
+#msg.warn {
+    color: var(--red);
+}
+
+@keyframes pop {
+    0% {
+        opacity: 0;
+        transform: scale(1.5);
+    }
+    14%,
+    72% {
+        opacity: 1;
+        transform: none;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+}
+
+.pad {
+    position: absolute;
+    pointer-events: auto;
+    display: none;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    padding: 0;
+    background: #0a1f1a99;
+    font-size: 16px;
+}
+
+body.touch .pad {
+    display: block;
+}
+
+#pb {
+    right: max(20px, env(safe-area-inset-right));
+    bottom: 132px;
+    background: #ff4a30cc;
+    color: #1b0400;
+}
+
+#pk {
+    right: 122px;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    width: 76px;
+    height: 76px;
+}
+
+#steer {
+    left: max(20px, env(safe-area-inset-left));
+    bottom: max(28px, env(safe-area-inset-bottom));
+    width: min(46vw, 230px);
+    height: 92px;
+    border-radius: 46px;
+    pointer-events: none;
+}
+
+#steer i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 62px;
+    height: 62px;
+    margin: -31px;
+    border-radius: 50%;
+    background: #f3fbffd0;
+}
+
+body.touch #spd {
+    bottom: auto;
+    top: 126px;
+    font-size: 44px;
+}
+
+#mini {
+    position: absolute;
+    pointer-events: auto;
+    left: max(18px, env(safe-area-inset-left));
+    top: 74px;
+    display: flex;
+    gap: 8px;
+}
+
+#mini button {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 15px;
+    background: #0a1f1a8c;
+}
+
+#title {
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(180deg, #02100bb5 0, #02100b30 34%, #02100b00 55%, #02100bd0 100%);
+}
+
+#title h1 {
+    font-size: clamp(66px, 17vmin, 168px);
+    letter-spacing: -0.01em;
+    text-shadow: 0 6px 40px #000b;
+}
+
+#title p.l {
+    font-size: clamp(17px, 2.6vmin, 22px);
+    max-width: 27em;
+    margin-top: 10px;
+}
+
+#keys {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+#keys b {
+    display: inline-block;
+    background: #f3fbff;
+    color: #06130f;
+    border-radius: 4px;
+    padding: 0 8px;
+    margin-right: 4px;
+    line-height: 1.55;
+}
+
+#keys span {
+    white-space: nowrap;
+    margin-right: 16px;
+}
+
+body.touch #keys .k,
+body:not(.touch) #keys .t {
+    display: none;
+}
+
+#load {
+    width: min(340px, 80vw);
+    height: 8px;
+    background: #ffffff30;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#load i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--red);
+}
+
+#menu {
+    align-items: center;
+    justify-content: center;
+    background: #02100bbd;
+    text-align: center;
+}
+
+#menu > div {
+    max-width: 560px;
+}
+
+#menu h2 {
+    font-size: clamp(46px, 10vmin, 88px);
+    margin-bottom: 12px;
+}
+
+#menu .row {
+    justify-content: center;
+    margin-top: 26px;
+}
+
+#end {
+    align-items: flex-end;
+    justify-content: flex-start;
+    opacity: 0;
+    transition: opacity 1.4s;
+    background: linear-gradient(90deg, #04161acc, #04161a88 45%, #04161a00 75%);
+}
+
+#end.show {
+    opacity: 1;
+}
+
+#end > div:not(#rank) {
+    width: min(500px, 100%);
+}
+
+#end h2 {
+    font-size: clamp(42px, 8.4vmin, 78px);
+}
+
+#end p {
+    margin: 10px 0 14px;
+}
+
+#end dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    margin: 0 0 18px;
+    font-size: 17px;
+}
+
+#end dt,
+#end dd {
+    margin: 0;
+    padding: 6px 0;
+    border-bottom: 1px solid #ffffff30;
+}
+
+#end dd {
+    font-weight: 900;
+    text-align: right;
+}
+
+#rank {
+    text-align: center;
+    position: absolute;
+    right: 6vw;
+    top: 7vh;
+    font-size: clamp(110px, 30vmin, 280px);
+    color: var(--red);
+    text-shadow: 0 8px 60px #0008;
+}
+
+#rank small {
+    display: block;
+    font:
+        700 18px 'Noto Sans KR',
+        sans-serif;
+    color: var(--ink);
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    #end {
+        background: linear-gradient(0deg, #04161af0 40%, #04161a00 78%);
+    }
+}
