@@ -1,6 +1,47 @@
-# 협곡 질주 (Canyon Rush)
+# Canyon Rush (협곡 질주)
 
-`index.html`을 브라우저에서 열면 실행됩니다. 빌드 과정은 없습니다.
+![Canyon Rush](itch-upload/cover-630x500.png)
+
+Ride a jet ski through 3 km of narrow jungle canyon, seen from a helmet cam.
+
+Dodge rocks and drifting logs, grab blue rings to refill your boost, and fly off the rapids. The red rider ahead won't wait for you. Reach the giant waterfall before time runs out or your hull breaks, then jump.
+
+**[▶ Play in your browser on itch.io](https://gongdaeoppa.itch.io/canyon-rush)**
+
+| | |
+|---|---|
+| ![Spray](itch-upload/screenshot-2-spray.png) | ![Dark Rapids](itch-upload/screenshot-3-dark-rapids.png) |
+| ![Waterfall](itch-upload/screenshot-4-waterfall.png) | ![Ending](itch-upload/screenshot-5-ending.png) |
+
+## Features
+
+- First-person 3D racing with wave, drift and jump physics
+- Three sections: Green Canyon, Dark Rapids, Into the Light
+- A rival to overtake, two endings, and ranks from C to S
+- Engine, water and music synthesized live in your browser
+- English and Korean
+
+## Controls
+
+| Action | Keyboard | Touch |
+|---|---|---|
+| Steer | Left / Right or A / D | Slide on the left side |
+| Boost | Space | Boost button |
+| Brake and turn sharply | Down or S | Brake button |
+| Pause | P | Pause button |
+| Mute | M | Mute button |
+
+Acceleration is automatic. Needs a browser with WebGL2. Best with sound on.
+
+## Run locally
+
+Download the repository and open `index.html` in a browser. There is no build step.
+
+Built with [three.js](https://threejs.org/) (MIT) and generative AI tools.
+
+---
+
+# 개발 안내
 
 ## 어디를 고치면 되나
 
